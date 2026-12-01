@@ -34,10 +34,10 @@ const D=[
 ];
 let cur=0;
 function render(){
- const tabs=document.getElementById('wbTabs');tabs.innerHTML='';
+ const tabs=document.getElementById('wbTabs');tabs.replaceChildren();
  D.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.t;
   if(i===cur)b.className='on';b.onclick=()=>{cur=i;render()};tabs.appendChild(b)});
- const s=D[cur],el=document.getElementById('wbDet');el.innerHTML='';
+ const s=D[cur],el=document.getElementById('wbDet');el.replaceChildren();
  const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;return e};
  el.append(mk('h3','',s.h));
  if(s.role)el.append(mk('p','lbl','这是干什么的'),mk('div','role',s.role));
