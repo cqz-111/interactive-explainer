@@ -1,0 +1,55 @@
+<h2 class="sr-only">一句话摘要：这是什么内容的可交互讲解，点标签切换查看</h2>
+<style>
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.wb-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem}
+.wb-tabs button{cursor:pointer;font-size:12px;padding:6px 10px;font-family:var(--font-mono)}
+.wb-tabs button.on{background:var(--color-background-info);border-color:var(--color-border-info);color:var(--color-text-info)}
+.wb-det{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;background:var(--color-background-primary);max-height:560px;overflow-y:auto}
+.wb-det h3{margin:0 0 10px;font-size:14px;font-weight:500}
+.wb-det .role{margin:0 0 12px;padding:10px 12px;background:var(--color-background-success);border-radius:var(--border-radius-md);font-size:13px;line-height:1.65;color:var(--color-text-success)}
+.wb-det .sig{margin:0 0 12px;padding:10px 12px;background:var(--color-background-info);border-radius:var(--border-radius-md);font-family:var(--font-mono);font-size:12px;line-height:1.7;color:var(--color-text-info);white-space:pre-wrap}
+.wb-det .lbl{font-size:12px;color:var(--color-text-tertiary);margin:14px 0 6px}
+.wb-det p{margin:0 0 8px;font-size:13px;line-height:1.65;color:var(--color-text-secondary)}
+.wb-det .param{margin:0 0 8px;padding:8px 10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)}
+.wb-det .param b{font-family:var(--font-mono);font-size:12px;color:var(--color-text-primary)}
+.wb-det .param span{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+.wb-det pre{margin:0;padding:10px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);font-family:var(--font-mono);font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-x:auto}
+.wb-det .ok{background:var(--color-background-success);color:var(--color-text-success);padding:10px 12px;border-radius:var(--border-radius-md);font-family:var(--font-mono);font-size:12px;line-height:1.7;white-space:pre-wrap}
+.wb-det .bad{background:var(--color-background-danger);color:var(--color-text-danger);padding:10px 12px;border-radius:var(--border-radius-md);font-size:13px;line-height:1.65}
+</style>
+<div class="wb-tabs" id="wbTabs"></div>
+<div class="wb-det" id="wbDet"></div>
+<script>
+const D=[
+ {t:'标签1',h:'标题',
+  role:`一句话说清这个东西是干什么的。`,
+  sig:`原始签名或关键代码，原样展示`,
+  params:[
+   ['名字A','解释：从哪来、起什么作用。'],
+   ['名字B','解释。']
+  ],
+  code:`关键代码或数据流`,
+  result:`真实跑出来的结果，不能编`,
+  why:`讲透为什么：给场景、错误做法对照或类比。`}
+];
+let cur=0;
+function render(){
+ const tabs=document.getElementById('wbTabs');tabs.innerHTML='';
+ D.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.t;
+  if(i===cur)b.className='on';b.onclick=()=>{cur=i;render()};tabs.appendChild(b)});
+ const s=D[cur],el=document.getElementById('wbDet');el.innerHTML='';
+ const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;return e};
+ el.append(mk('h3','',s.h));
+ if(s.role)el.append(mk('p','lbl','这是干什么的'),mk('div','role',s.role));
+ if(s.sig)el.append(mk('p','lbl','签名 / 代码'),mk('div','sig',s.sig));
+ if(s.params&&s.params.length){
+  el.append(mk('p','lbl','逐项解释'),mk('p','',''));
+  s.params.forEach(p=>{const d=document.createElement('div');d.className='param';
+   d.append(mk('b','',p[0]+'  '),mk('span','',p[1]));el.append(d)});
+ }
+ if(s.code)el.append(mk('p','lbl','关键代码'),mk('pre','',s.code));
+ if(s.result)el.append(mk('p','lbl','实测结果'),mk('div','ok',s.result));
+ if(s.why)el.append(mk('p','lbl','为什么'),mk('p','',s.why));
+}
+render();
+</script>
